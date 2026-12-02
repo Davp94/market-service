@@ -23,6 +23,16 @@ public class Rol {
     private String nombres;
 
     @Column(length = Integer.MAX_VALUE)
-    private String descripcion;  
+    private String descripcion;
+
+    public Rol() {
+
+    }
+
+    public Rol(Integer id, String nombres, String descripcion) {
+        this.id = id;
+        this.nombres = nombres;
+        this.descripcion = descripcion;
+    }  
 
 }

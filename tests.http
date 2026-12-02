@@ -1,0 +1,13 @@
+### get all
+GET http://localhost:9090/api/roles
+Accept: application/json
+
+### Create rol
+
+POST http://localhost:9090/api/roles
+Content-Type: application/json
+
+{
+    "nombres": "dddddddddddddd",
+    "descripcion": "dddddddddddddd"
+}

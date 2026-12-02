@@ -1,3 +1,5 @@
+server:
+  port: 9090
 spring:
   application:
     name: market-service
@@ -8,4 +10,5 @@ spring:
     password: 123456
   jpa: 
     hibernate:
-      ddl-auto: none
+      ddl-auto: create-drop
+    show-sql: true
