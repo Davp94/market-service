@@ -1,13 +1,18 @@
 package com.blumbit.market_service.service.impl;
 
+import java.time.Instant;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
 import com.blumbit.market_service.dto.usuarios.UsuarioRequestDto;
 import com.blumbit.market_service.dto.usuarios.UsuarioResponseDto;
+import com.blumbit.market_service.entities.Rol;
+import com.blumbit.market_service.entities.RolUsuario;
 import com.blumbit.market_service.entities.Usuario;
 import com.blumbit.market_service.mapper.UsuarioMapper;
+import com.blumbit.market_service.repository.RolRepository;
+import com.blumbit.market_service.repository.RolUsuarioRepository;
 import com.blumbit.market_service.repository.UsuarioRepository;
 import com.blumbit.market_service.service.spec.IUsuarioService;
 
@@ -17,6 +22,8 @@ import lombok.RequiredArgsConstructor;
 @Service 
 public class UsuarioService implements IUsuarioService{
     private final UsuarioRepository usuarioRepository;
+    private final RolRepository rolRepository;
+    private final RolUsuarioRepository rolUsuarioRepository;
     private final UsuarioMapper usuarioMapper;
 
 
@@ -33,8 +40,9 @@ public class UsuarioService implements IUsuarioService{
 
     @Override
     public UsuarioResponseDto createUsuario(UsuarioRequestDto dto) {
-        Usuario usuario = usuarioMapper.toEntity(dto);
-        return usuarioMapper.toResponseDto(usuarioRepository.save(usuario));
+        Usuario usuario = usuarioRepository.save(usuarioMapper.toEntity(dto));
+        assignRoles(usuario, dto.rolesIds());
+        return usuarioMapper.toResponseDto(usuario);
     }
 
     @Override
@@ -44,12 +52,30 @@ public class UsuarioService implements IUsuarioService{
             return null;
         }
         usuarioMapper.updateEntityFromDto(dto, usuarioRetrieved);
-        return usuarioMapper.toResponseDto(usuarioRepository.save(usuarioRetrieved));
+        usuarioRepository.save(usuarioRetrieved);
+        if(dto.rolesIds() != null){
+            rolUsuarioRepository.deleteByUsuarioId(id);
+            usuarioRetrieved.getRolesUsuario().clear();
+            assignRoles(usuarioRetrieved, dto.rolesIds());
+        }
+        return usuarioMapper.toResponseDto(usuarioRetrieved);
     }
 
     @Override
     public void deleteUsuario(Integer id) {
         usuarioRepository.deleteById(id);
+    }
+
+    private void assignRoles(Usuario usuario, List<Integer> rolesIds) {
+        if(rolesIds == null || rolesIds.isEmpty()) {
+            return;
+        }
+        List<Rol> roles = rolRepository.findAllById(rolesIds);
+        List<RolUsuario> rolUsuarios = roles.stream()
+            .map(rol -> new RolUsuario(null, Instant.now(), true, usuario, rol ))
+            .toList();
+        List<RolUsuario> saved = rolUsuarioRepository.saveAll(rolUsuarios);
+        usuario.getRolesUsuario().addAll(saved);
     }
     
 }

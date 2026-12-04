@@ -14,13 +14,16 @@ import com.blumbit.market_service.entities.Usuario;
 public interface UsuarioMapper {
 
     @Mapping(source = "nombre", target = "username")
+    @Mapping (source = "rolesUsuario", target = "roles")
     UsuarioResponseDto toResponseDto(Usuario usuario);
 
     List<UsuarioResponseDto> toResponseDtoList(List<Usuario> usuarios);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "rolesUsuario", ignore = true)
     Usuario toEntity(UsuarioRequestDto dto);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "rolesUsuario", ignore = true)
     void updateEntityFromDto(UsuarioRequestDto dto, @MappingTarget Usuario usuario);
 }
