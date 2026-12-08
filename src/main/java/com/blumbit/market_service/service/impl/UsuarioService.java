@@ -40,6 +40,11 @@ public class UsuarioService implements IUsuarioService{
 
     @Override
     public UsuarioResponseDto createUsuario(UsuarioRequestDto dto) {
+
+        if(usuarioRepository.existByNombre(dto.nombre())) {
+            throw new RuntimeException("Nombre ya registrado");
+        }
+
         Usuario usuario = usuarioRepository.save(usuarioMapper.toEntity(dto));
         assignRoles(usuario, dto.rolesIds());
         return usuarioMapper.toResponseDto(usuario);
@@ -63,6 +68,7 @@ public class UsuarioService implements IUsuarioService{
 
     @Override
     public void deleteUsuario(Integer id) {
+        rolUsuarioRepository.deleteByUsuarioId(id);
         usuarioRepository.deleteById(id);
     }
 

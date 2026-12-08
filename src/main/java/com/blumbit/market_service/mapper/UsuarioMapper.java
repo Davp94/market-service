@@ -4,13 +4,14 @@ import java.util.List;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingConstants;
 import org.mapstruct.MappingTarget;
 
 import com.blumbit.market_service.dto.usuarios.UsuarioRequestDto;
 import com.blumbit.market_service.dto.usuarios.UsuarioResponseDto;
 import com.blumbit.market_service.entities.Usuario;
 
-@Mapper 
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING) 
 public interface UsuarioMapper {
 
     @Mapping(source = "nombre", target = "username")
