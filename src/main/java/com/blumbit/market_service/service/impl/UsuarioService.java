@@ -10,6 +10,7 @@ import com.blumbit.market_service.dto.usuarios.UsuarioResponseDto;
 import com.blumbit.market_service.entities.Rol;
 import com.blumbit.market_service.entities.RolUsuario;
 import com.blumbit.market_service.entities.Usuario;
+import com.blumbit.market_service.exception.ResourceNotFoundException;
 import com.blumbit.market_service.mapper.UsuarioMapper;
 import com.blumbit.market_service.repository.RolRepository;
 import com.blumbit.market_service.repository.RolUsuarioRepository;
@@ -33,9 +34,9 @@ public class UsuarioService implements IUsuarioService{
     }
     @Override
     public UsuarioResponseDto getUsuarioById(Integer id) {
-        return usuarioRepository.findById(id)
-            .map(usuarioMapper::toResponseDto)
-            .orElse(null);
+        Usuario usuarioRetrieved = usuarioRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Usuario", id));
+        return usuarioMapper.toResponseDto(usuarioRetrieved);
     }
 
     @Override
