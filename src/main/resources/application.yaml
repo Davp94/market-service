@@ -12,3 +12,9 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: true
+application:
+  security:
+    jwt:
+      secret-key: 5u6OxAg3Dg+zhegkQsgmcR8O//WRDJVDA/KXFQSVkPqj2tKDNNs0XTJyO7YFqACDfRQzkzbS2WTraQGjCBg==
+      expiration-ms: 86400000
+
