@@ -8,5 +8,6 @@ public interface RolUsuarioRepository extends ListCrudRepository<RolUsuario, Int
 
     //Query Method
     void deleteByUsuarioId(Integer usuarioId); // delete from role_user where usuario_id = $1
+    boolean existsByUsuario_IdAndRol_Id(Integer usuarioId, Integer rolId);
 
 }
