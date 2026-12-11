@@ -3,6 +3,7 @@ package com.blumbit.market_service.service.impl;
 import java.time.Instant;
 import java.util.List;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.blumbit.market_service.dto.usuarios.UsuarioRequestDto;
@@ -26,6 +27,7 @@ public class UsuarioService implements IUsuarioService{
     private final RolRepository rolRepository;
     private final RolUsuarioRepository rolUsuarioRepository;
     private final UsuarioMapper usuarioMapper;
+    private final PasswordEncoder passwordEncoder;
 
 
     @Override
@@ -45,7 +47,8 @@ public class UsuarioService implements IUsuarioService{
         if(usuarioRepository.existByNombre(dto.nombre())) {
             throw new RuntimeException("Nombre ya registrado");
         }
-
+        Usuario usuarioToSave = usuarioMapper.toEntity(dto);
+        usuarioToSave.setPassword(passwordEncoder.encode(usuarioToSave.getPassword()));
         Usuario usuario = usuarioRepository.save(usuarioMapper.toEntity(dto));
         assignRoles(usuario, dto.rolesIds());
         return usuarioMapper.toResponseDto(usuario);
@@ -58,6 +61,7 @@ public class UsuarioService implements IUsuarioService{
             return null;
         }
         usuarioMapper.updateEntityFromDto(dto, usuarioRetrieved);
+        usuarioRetrieved.setPassword(passwordEncoder.encode(dto.password()));
         usuarioRepository.save(usuarioRetrieved);
         if(dto.rolesIds() != null){
             rolUsuarioRepository.deleteByUsuarioId(id);
