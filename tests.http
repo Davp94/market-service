@@ -11,3 +11,13 @@ Content-Type: application/json
     "nombres": "dddddddddddddd",
     "descripcion": "dddddddddddddd"
 }
+
+### Authentication
+POST http://localhost:9090/auth/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "correo": "admin@market-service.local",
+    "password": "ChangeMe123!"
+}
