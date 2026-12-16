@@ -12,6 +12,35 @@ Content-Type: application/json
     "descripcion": "dddddddddddddd"
 }
 
+### List categorias
+GET http://localhost:9090/api/categorias
+Accept: application/json
+
+### Get categoria
+GET http://localhost:9090/api/categorias/1
+Accept: application/json
+
+### Create categoria
+POST http://localhost:9090/api/categorias
+Content-Type: application/json
+
+{
+    "nombre": "Bebidas",
+    "descripcion": "Bebidas y refrescos"
+}
+
+### Update categoria
+PUT http://localhost:9090/api/categorias/1
+Content-Type: application/json
+
+{
+    "nombre": "Bebidas frías",
+    "descripcion": "Bebidas y refrescos servidos fríos"
+}
+
+### Delete categoria
+DELETE http://localhost:9090/api/categorias/1
+
 ### Authentication
 POST http://localhost:9090/auth/login
 Accept: application/json
