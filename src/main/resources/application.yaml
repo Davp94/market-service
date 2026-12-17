@@ -12,9 +12,20 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 50MB                
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket: market-files
+  region: us-east-1
 application:
   security:
     jwt:
       secret-key: FJ8Jf7KscJWkv695C4FfjkqOGKs3KTEA9hSfW6Dml3b5ANjQWh7f60atJLpck+5HD0f7HW3P10FHsFczz4/xbw==
       expiration-ms: 86400000
+
 
