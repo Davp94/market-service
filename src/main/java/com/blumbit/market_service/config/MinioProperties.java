@@ -9,9 +9,9 @@ import lombok.Setter;
 @Setter
 @ConfigurationProperties(prefix = "minio")
 public class MinioProperties {
-    private String endpoint = "http://localhost:9000";
-    private String accesKey="minioadmin";
+    private String endpoint = "http://localhost:8333";
+    private String accessKey="admin";
     private String secretKey="minioadmin";
-    private String bucket = "market-files";
+    private String bucket = "my-bucket";
     private String region = "us-east-1";
 }

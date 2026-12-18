@@ -22,7 +22,7 @@ public class MinioConfig {
         return S3Client.builder()
             .endpointOverride(URI.create(properties.getEndpoint()))
             .credentialsProvider(StaticCredentialsProvider.create(
-                AwsBasicCredentials.create(properties.getAccesKey(), properties.getSecretKey())))
+                AwsBasicCredentials.create(properties.getAccessKey(), properties.getSecretKey())))
             .region(Region.of(properties.getRegion()))
             .serviceConfiguration(S3Configuration.builder()
             .pathStyleAccessEnabled(true).build())

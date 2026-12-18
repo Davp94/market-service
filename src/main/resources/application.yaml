@@ -17,10 +17,10 @@ spring:
       max-file-size: 5MB
       max-request-size: 50MB                
 minio:
-  endpoint: http://localhost:9000
-  access-key: minioadmin
-  secret-key: minioadmin
-  bucket: market-files
+  endpoint: http://localhost:8333
+  access-key: admin
+  secret-key: secret
+  bucket: my-bucket
   region: us-east-1
 application:
   security:
