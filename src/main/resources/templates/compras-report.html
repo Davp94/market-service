@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es" xml:lang="es" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Reporte de compra</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 28mm 18mm 22mm 18mm;
+        }
+
+        body {
+            margin: 0;
+            color: #263445;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+
+        .report-header {
+            width: 100%;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #176b87;
+        }
+
+        .report-header td {
+            vertical-align: middle;
+        }
+
+        .report-title {
+            margin: 0 0 5px;
+            color: #153b50;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .report-subtitle {
+            margin: 0;
+            color: #667987;
+            font-size: 11px;
+        }
+
+        .logo-cell {
+            text-align: right;
+        }
+
+        .logo-cell img {
+            width: 145px;
+            height: auto;
+        }
+
+        .metadata {
+            width: 100%;
+            margin-bottom: 22px;
+            border-collapse: collapse;
+        }
+
+        .metadata td {
+            width: 33.3%;
+            padding: 9px 10px;
+            background-color: #f1f6f8;
+            border: 1px solid #dce6ea;
+            vertical-align: top;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 3px;
+            color: #607583;
+            font-size: 9px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .field-value {
+            color: #203b4b;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            margin: 0 0 9px;
+            padding-bottom: 5px;
+            color: #153b50;
+            border-bottom: 1px solid #dce6ea;
+            font-size: 14px;
+        }
+
+        .supplier {
+            margin-bottom: 22px;
+        }
+
+        .supplier p {
+            margin: 4px 0;
+        }
+
+        .supplier strong {
+            color: #536978;
+        }
+
+        .items {
+            width: 100%;
+            margin-bottom: 15px;
+            border-collapse: collapse;
+        }
+
+        .items thead {
+            display: table-header-group;
+        }
+
+        .items th {
+            padding: 9px 8px;
+            background-color: #176b87;
+            color: #ffffff;
+            border: 1px solid #176b87;
+            font-size: 10px;
+            text-align: left;
+        }
+
+        .items td {
+            padding: 8px;
+            border: 1px solid #dce6ea;
+            vertical-align: top;
+        }
+
+        .number {
+            text-align: right !important;
+        }
+
+        .total {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .total td {
+            padding: 10px;
+            background-color: #eaf2f5;
+            border-top: 2px solid #176b87;
+            color: #153b50;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .total-label {
+            text-align: right;
+        }
+
+        .total-value {
+            width: 25%;
+            text-align: right;
+        }
+
+        .report-footer {
+            margin-top: 30px;
+            padding-top: 8px;
+            border-top: 1px solid #dce6ea;
+            color: #788995;
+            font-size: 9px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <table class="report-header">
+        <tr>
+            <td>
+                <h1 class="report-title">Reporte de compra</h1>
+                <p class="report-subtitle">Detalle de productos y proveedor</p>
+            </td>
+            <td class="logo-cell">
+                <img th:src="@{classpath:/static/logo-blumbit-color1.png}" alt="Blumbit" />
+            </td>
+        </tr>
+    </table>
+
+    <table class="metadata">
+        <tr>
+            <td>
+                <span class="field-label">Compra</span>
+                <span class="field-value" th:text="${compra.codigo}"></span>
+            </td>
+            <td>
+                <span class="field-label">Fecha</span>
+                <span class="field-value" th:text="${compra.fecha}"></span>
+            </td>
+            <td>
+                <span class="field-label">Usuario</span>
+                <span class="field-value" th:text="${compra.usuario.nombre}"></span>
+            </td>
+        </tr>
+    </table>
+
+    <div class="supplier">
+        <h2 class="section-title">Proveedor</h2>
+        <p><strong>Nombre:</strong> <span th:text="${compra.proveedor.razonSocial}"></span></p>
+        <p><strong>Documento:</strong> <span th:text="${compra.proveedor.nroIdentificacion}"></span></p>
+    </div>
+
+    <h2 class="section-title">Productos comprados</h2>
+    <table class="items">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th class="number">Cantidad</th>
+                <th class="number">Precio unitario</th>
+                <th class="number">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="detallecompra : ${detalleCompra}">
+                <td th:text="${detallecompra.producto.nombre}"></td>
+                <td class="number" th:text="${detallecompra.cantidad}"></td>
+                <td class="number" th:text="${detallecompra.precio}"></td>
+                <td class="number" th:text="${detallecompra.cantidad * detallecompra.precio}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table class="total">
+        <tr>
+            <td class="total-label">Total de la compra</td>
+            <td class="total-value" th:text="${total}"></td>
+        </tr>
+    </table>
+
+    <div class="report-footer">Reporte generado por Blumbit</div>
+</body>
+</html>
