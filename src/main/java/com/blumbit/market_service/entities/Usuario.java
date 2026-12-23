@@ -38,4 +38,7 @@ public class Usuario {
 
     @OneToMany(mappedBy = "usuario", fetch = FetchType.EAGER)
     private List<RolUsuario> rolesUsuario = new ArrayList<>();
+
+    @OneToMany(mappedBy = "usuario", fetch = FetchType.EAGER)
+    private List<SucursalUsuario> sucursalesUsuario = new ArrayList<>();
 }

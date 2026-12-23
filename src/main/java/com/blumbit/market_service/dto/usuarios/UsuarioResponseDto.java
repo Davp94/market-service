@@ -8,7 +8,8 @@ public record UsuarioResponseDto(
     Integer id,
     String username,
     String correo,
-    List<RolResponseDto> roles
+    List<RolResponseDto> roles,
+    List<Integer> sucursalesIds
 ) {
 
 }

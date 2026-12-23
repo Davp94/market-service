@@ -18,7 +18,8 @@ public record UsuarioRequestDto(
         regexp = "^(?=.*[0-9])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,16}$",
         message = "El passwod debe tener entre 8 y 16 caracteres y al menos un numero, una mayuscula y un caracter especial"
     ) String password,
-    @NotEmpty List<Integer> rolesIds
+    @NotEmpty List<Integer> rolesIds,
+    List<Integer> sucursalesIds
 ) {
 
 }
