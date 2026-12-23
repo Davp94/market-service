@@ -157,6 +157,7 @@ public class DataSeeder implements ApplicationRunner {
                     faker.name().fullName(),
                     email,
                     passwordEncoder.encode(seedPassword),
+                    new ArrayList<>(),
                     new ArrayList<>())));
 
             Rol rol = roles.get(roleName);
